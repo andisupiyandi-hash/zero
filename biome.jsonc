@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/biome/core", "ultracite/biome/react"],
+  "files": {
+    "includes": [
+      "!src/components/ui",
+      "!src/routeTree.gen.ts",
+      "!src/data/rubric.json",
+      "!public",
+      "!dist",
+      "!rilis"
+    ]
+  },
+  "linter": {
+    "rules": {
+      "complexity": {
+        // Komponen halaman memuat banyak cabang tampilan, bukan logika rumit
+        "noExcessiveCognitiveComplexity": "off"
+      },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noIncrementDecrement": "off",
+        "noNestedTernary": "off",
+        "useNamedCaptureGroup": "off"
+      },
+      "suspicious": {
+        // Salah duga pada akses indeks yang memang bisa kosong
+        "noUnnecessaryConditions": "off",
+        "useBaseline": "off"
+      }
+    }
+  },
+  "overrides": [
+    {
+      // Nama berkas ditentukan TanStack Router
+      "includes": ["src/routes/**"],
+      "linter": { "rules": { "style": { "useFilenamingConvention": "off" } } }
+    },
+    {
+      "includes": ["dev/**"],
+      "javascript": { "globals": ["Bun"] },
+      "linter": {
+        "rules": {
+          "performance": { "noAwaitInLoops": "off", "useTopLevelRegex": "off" }
+        }
+      }
+    }
+  ]
+}

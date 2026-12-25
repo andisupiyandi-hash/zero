@@ -1,0 +1,6 @@
+node_modules
+dist
+.tanstack
+rilis
+api/config.php
+storage
